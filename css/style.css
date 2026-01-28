@@ -1,0 +1,262 @@
+/* General Page Styling */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: #000;
+    color: white;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Background Atmosphere - Warm amber glow */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 20%, rgba(20, 15, 0, 0.6) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* --- HOME PAGE (PORTAL) --- */
+.portal-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+    gap: 60px;
+    padding: 40px;
+    z-index: 3;
+    text-align: left;
+}
+
+.portal-visual { flex: 1; display: flex; justify-content: center; }
+.portal-cover {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(184, 157, 98, 0.15);
+    border: 1px solid rgba(184, 157, 98, 0.2);
+}
+
+.portal-content { flex: 1; }
+
+.album-title, .ski-title {
+    font-size: clamp(3.5rem, 10vw, 5.5rem);
+    color: #B89D62; 
+    margin: 0 0 15px 0;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.write-up p { font-size: 1.1rem; line-height: 1.8; color: #dcdcdc; margin-bottom: 20px; }
+
+#continue-btn {
+    display: inline-block;
+    margin-top: 30px;
+    background-color: #B89D62;
+    color: #000; 
+    padding: 18px 45px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+#continue-btn:hover { 
+    transform: translateY(-3px); 
+    background-color: #d4bc8a; 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* --- LIBRARY PAGE BRANDING --- */
+.library-container {
+    text-align: center;
+    padding: 40px 40px 60px 40px;
+    background: rgba(10, 10, 10, 0.95); 
+    backdrop-filter: blur(25px);
+    border-radius: 20px;
+    border: 1px solid rgba(184, 157, 98, 0.1);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+    width: 90%;
+    max-width: 600px;
+    z-index: 3;
+    position: relative;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ski-subtitle {
+    font-style: normal;
+    letter-spacing: 5px;
+    color: #777;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.main-album-cover {
+    width: 100%;
+    max-width: 250px; 
+    height: auto;
+    border-radius: 12px;
+    margin: 10px auto 25px auto;
+    border: 1px solid rgba(184, 157, 98, 0.2);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    display: block;
+}
+
+/* --- SONG LIST & PLAYER STYLING --- */
+.song-list {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.01);
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+    box-sizing: border-box;
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    transition: 0.3s;
+    border: 1px solid transparent;
+    gap: 15px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: rgba(184, 157, 98, 0.15);
+    width: 0%;
+    z-index: 1;
+    transition: width 0.1s linear;
+}
+
+.song-info {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.song-thumb {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #1a1a1a;
+    margin-right: 15px;
+    border: 1px solid rgba(184, 157, 98, 0.1);
+}
+
+.song-title {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* INCREASED to show full name */
+    max-width: 240px; 
+}
+
+.controls-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+}
+
+.song-duration {
+    color: #B89D62;
+    font-weight: 600;
+    font-size: 0.85rem;
+    font-family: 'Courier New', monospace;
+    min-width: 80px;
+    text-align: right;
+}
+
+.play-icon {
+    font-size: 1.2rem;
+    color: #B89D62;
+    min-width: 20px;
+}
+
+.song-item:hover { 
+    background: rgba(184, 157, 98, 0.1); 
+    border: 1px solid rgba(184, 157, 98, 0.2);
+}
+
+.playing { 
+    border-left: 4px solid #B89D62; 
+    background: rgba(184, 157, 98, 0.08);
+}
+
+/* --- FOOTER & LINKS --- */
+.footer-nav {
+    margin-top: 30px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.rate-button {
+    display: inline-block;
+    border: 2px solid #B89D62;
+    color: #B89D62 !important;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.rate-button:hover {
+    background: #B89D62;
+    color: #000 !important;
+    box-shadow: 0 0 20px rgba(184, 157, 98, 0.4);
+}
+
+.back-link {
+    color: #B89D62 !important;
+    text-decoration: none;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
